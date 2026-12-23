@@ -19,6 +19,7 @@ final class ListenerTest extends TestCase
     public function thisShouldNotBeDetected(): void
     {
         $called = false;
+        /** @phpstan-ignore ergebnis.noAssignByReference */
         new Listener(static function () use (&$called): void {
             $called = true;
         })->thisShouldNotBeDetected('event');

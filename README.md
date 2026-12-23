@@ -18,13 +18,13 @@ composer require wyrihaximus/broadcast
 
 # Usage
 
-Any package that requires `wyrihaximus/broadcast-contracts` will have its autoloading directories and files scanned
-for any classes that implements `WyriHaximus\Broadcast\Contracts\Listener`. Each public method with a concrete object
-type hint on classes implementing `WyriHaximus\Broadcast\Contracts\Listener` will be registered as an event listener
-for that object in the type hint.
+During Composer install or update, the `wyrihaximus/broadcast` Composer plugin scans the autoloading directories and
+files of any package that requires `wyrihaximus/broadcast-contracts` for classes implementing
+`WyriHaximus\Broadcast\Contracts\Listener`. The plugin registers each public method with a concrete object type hint
+on those classes as an event listener for the hinted object.
 
-You can still set the following in your `composer.json` to have listeners be picked up, but that is deprecated and
-will be removed in the next major version:
+You can set the following in your `composer.json` to make the plugin discover listeners. The plugin will drop support
+for this option in the next major version:
 
 ```json
 {
@@ -41,7 +41,8 @@ will be removed in the next major version:
 To use those automatically picked up event listeners, use the `WyriHaximus\Broadcast\ContainerListenerProvider`, which
 needs a `PSR-11` container to work.
 
-The following example uses the dummy event and listener coming with this package:
+The following example uses the [`src/Dummy/Event.php`](src/Dummy/Event.php) event and
+[`src/Dummy/Listener.php`](src/Dummy/Listener.php) listener included with this package:
 
 ```php
 use WyriHaximus\Broadcast\ContainerListenerProvider;
@@ -55,8 +56,8 @@ $event = new Event();
 
 ## Listener
 
-The following listener is from one of my apps and listeners both on initialize and shutdown events. The logic has been
-taken out, but logging is left intact to demonstrate a simple listener example.
+This listener comes from one of my apps and listens for both initialization and shutdown events. I removed the logic
+but kept the logging to show how the listener logs its activity.
 
 ```php
 <?php
@@ -103,9 +104,9 @@ final class Consumer implements Listener
 }
 ```
 
-## Async & Await
+## Async and Await
 
-Besides synchronous PHP event dispatching this package also supports async & await through
+Besides synchronous PHP event dispatching this package also supports async and await through
 [`ReactPHP`](https://reactphp.org/async)'s async package.
 
 To mark a class's listeners to run inside a fiber and have the dispatcher wait for each one to complete before
@@ -115,8 +116,10 @@ continuing, use the `WyriHaximus\Broadcast\Contracts\AsyncListener` marker inter
 
 The MIT License (MIT)
 
-Copyright (c) 2026 Cees-Jan Kiewiet
+Copyright © 2026 Cees-Jan Kiewiet
 
+<!-- vale proselint.CurlyQuotes = NO -->
+<!-- vale write-good = NO -->
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
@@ -127,6 +130,7 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
+<!-- vale neighbor.AllCapsProse = NO -->
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -134,3 +138,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+<!-- vale neighbor.AllCapsProse = yes -->
+<!-- vale write-good = yes -->
+<!-- vale proselint.CurlyQuotes = yes -->
