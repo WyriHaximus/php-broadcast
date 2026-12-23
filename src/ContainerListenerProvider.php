@@ -44,11 +44,11 @@ final readonly class ContainerListenerProvider implements ListenerProviderInterf
                 ),
                 ([$this->container->get(\WyriHaximus\Broadcast\Dummy\Listener::class), 'handle']),
                 ([$this->container->get(\WyriHaximus\Broadcast\Dummy\Listener::class), 'handleBoth']),
-                '\WyriHaximus\Broadcast\Dummy\Listener::handleBothStaticly',
+                \WyriHaximus\Broadcast\Dummy\Listener::class . '::handleBothStaticly',
             ],
             \stdClass::class => [
                 ([$this->container->get(\WyriHaximus\Broadcast\Dummy\Listener::class), 'handleBoth']),
-                '\WyriHaximus\Broadcast\Dummy\Listener::handleBothStaticly',
+                \WyriHaximus\Broadcast\Dummy\Listener::class . '::handleBothStaticly',
             ],
             default => [],
         };
