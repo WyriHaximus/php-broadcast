@@ -22,6 +22,7 @@ use WyriHaximus\Broadcast\Composer\Collector;
 use WyriHaximus\Broadcast\Composer\Installer;
 use WyriHaximus\Broadcast\Composer\Listener as ComposerListener;
 use WyriHaximus\Broadcast\Composer\Plugin;
+use WyriHaximus\Composer\GenerativePluginTooling\Helper\Order;
 use WyriHaximus\TestUtilities\TestCase;
 
 use function closedir;
@@ -68,7 +69,7 @@ final class InstallerTest extends TestCase
             ],
         ]);
         $rootPackage->setAutoload([
-            'classmap' => ['dummy/event','dummy/listener/Listener.php'],
+            'classmap' => ['dummy/event', 'dummy/listener/Listener.php'],
             'psr-4' => ['WyriHaximus\\Broadcast\\' => 'src'],
         ]);
 
@@ -116,7 +117,7 @@ final class InstallerTest extends TestCase
 
         $installer = new Installer();
 
-        self::assertArrayHasKey(ScriptEvents::PRE_AUTOLOAD_DUMP, Installer::getSubscribedEvents());
+        self::assertSame([ScriptEvents::PRE_AUTOLOAD_DUMP => ['findEventListeners', Order::EVERYONE_ALSO_MUST_TO_GO_BEFORE_ME + 1]], Installer::getSubscribedEvents());
 
         // Test dead methods and make Infection happy
         $installer->activate($composer, $io);
@@ -132,7 +133,6 @@ final class InstallerTest extends TestCase
 
         $output = $io->output();
 
-        self::assertStringContainsString('<info>wyrihaximus/broadcast:</info> Locating listeners', $output);
         self::assertStringContainsString('<info>wyrihaximus/broadcast:</info> Locating listeners', $output);
         self::assertStringContainsString('<info>wyrihaximus/broadcast:</info> Generated static abstract listeners provider in ', $output);
         self::assertStringContainsString('<info>wyrihaximus/broadcast:</info> Found 7 listener(s)', $output);
