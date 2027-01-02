@@ -22,6 +22,8 @@ use WyriHaximus\Broadcast\Composer\Collector;
 use WyriHaximus\Broadcast\Composer\Installer;
 use WyriHaximus\Broadcast\Composer\Listener as ComposerListener;
 use WyriHaximus\Broadcast\Composer\Plugin;
+use WyriHaximus\Broadcast\Dummy\AsyncListener;
+use WyriHaximus\Broadcast\Dummy\Listener;
 use WyriHaximus\Composer\GenerativePluginTooling\Helper\Order;
 use WyriHaximus\TestUtilities\TestCase;
 
@@ -156,11 +158,11 @@ final class InstallerTest extends TestCase
             $fileContents         = str_replace('  ', ' ', $fileContents);
         }
 
-        self::assertStringContainsStringIgnoringCase('([$this->container->get(\WyriHaximus\Broadcast\Dummy\Listener::class), \'handle\'])', $fileContents);
-        self::assertStringContainsStringIgnoringCase('([$this->container->get(\WyriHaximus\Broadcast\Dummy\Listener::class), \'handleBoth\'])', $fileContents);
-        self::assertStringContainsStringIgnoringCase('\'\WyriHaximus\Broadcast\Dummy\Listener::handleBothStaticly\'', $fileContents);
-        self::assertStringContainsStringIgnoringCase('fn (\WyriHaximus\Broadcast\Dummy\Event $event) => await(' . "\n" . ' async(' . "\n" . ' /** @phpstan-ignore method.nonObject */' . "\n" . ' fn (\WyriHaximus\Broadcast\Dummy\Event $event) => $this->container->get(\WyriHaximus\Broadcast\Dummy\AsyncListener::class)->handle($event), )($event),' . "\n" . ' ),', $fileContents);
-        self::assertStringContainsStringIgnoringCase('static fn (\WyriHaximus\Broadcast\Dummy\Event $event): mixed => await(' . "\n" . ' async(' . "\n" . ' static fn (\WyriHaximus\Broadcast\Dummy\Event $event) => \WyriHaximus\Broadcast\Dummy\AsyncListener::handleStatic($event), )($event),' . "\n" . ' ),', $fileContents);
+        self::assertStringContainsStringIgnoringCase('([$this->container->get(\\' . Listener::class . '::class), \'handle\'])', $fileContents);
+        self::assertStringContainsStringIgnoringCase('([$this->container->get(\\' . Listener::class . '::class), \'handleBoth\'])', $fileContents);
+        self::assertStringContainsStringIgnoringCase('\'\\' . Listener::class . '::handleBothStaticly\'', $fileContents);
+        self::assertStringContainsStringIgnoringCase('fn (\\' . \WyriHaximus\Broadcast\Dummy\Event::class . ' $event) => await(' . "\n" . ' async(' . "\n" . ' /** @phpstan-ignore method.nonObject */' . "\n" . (' fn (\\' . \WyriHaximus\Broadcast\Dummy\Event::class . ' $event) => $this->container->get(\\' . AsyncListener::class . '::class)->handle($event), )($event),') . "\n" . ' ),', $fileContents);
+        self::assertStringContainsStringIgnoringCase('static fn (\\' . \WyriHaximus\Broadcast\Dummy\Event::class . ' $event): mixed => await(' . "\n" . ' async(' . "\n" . (' static fn (\\' . \WyriHaximus\Broadcast\Dummy\Event::class . ' $event) => \\' . AsyncListener::class . '::handleStatic($event), )($event),') . "\n" . ' ),', $fileContents);
 
         self::assertStringNotContainsStringIgnoringCase('\string::class => [', $fileContents);
         self::assertStringNotContainsStringIgnoringCase('thisShouldNotBeDetected', $fileContents);
